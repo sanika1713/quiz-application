@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card hero">
+
+<div class="hero-text">
+<h1>👋 Welcome back, student!</h1>
+<p>Here's what's happening with your quizzes today.</p>
+</div>
+
+<div>
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" width="180">
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h2>{{ quizzes|length }}</h2>
+<p>Today's Quizzes</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ attempted }}</h2>
+<p>Quizzes Attempted</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ avg }}%</h2>
+<p>Average Score</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ best }}%</h2>
+<p>Best Score</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+
+<h2>📅 Today's Scheduled Quizzes</h2>
+
+<div class="badge blue">
+{{ quizzes|length }} Quiz
+</div>
+
+</div>
+
+<table>
+
+<tr>
+<th>Title</th>
+<th>Subject</th>
+<th>Topic</th>
+<th>Duration</th>
+<th>Action</th>
+</tr>
+
+{% for q in quizzes %}
+<tr>
+
+<td>{{ q.title }}</td>
+
+<td>
+<span class="badge blue">
+{{ q.subject }}
+</span>
+</td>
+
+<td>
+<span class="badge green">
+{{ q.topic }}
+</span>
+</td>
+
+<td>{{ q.duration }} mins</td>
+
+<td>
+<a href="/quiz/{{q.id}}">
+<button>▶ Start Quiz</button>
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="card info-box">
+
+<h3>ℹ Instructions</h3>
+
+<p>
+You can only attempt quizzes scheduled for today.
+Make sure you have a stable internet connection before starting the quiz.
+</p>
+
+</div>
+
+{% endblock %}

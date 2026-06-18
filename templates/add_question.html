@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>Add Question</h1>
+
+{% if subjects|length == 0 %}
+
+<div style="background:#fff3cd;padding:15px;border-radius:10px;margin-bottom:20px;">
+<b>No subjects available.</b><br>
+Please go to Dashboard and add a Subject first.
+</div>
+
+{% elif topics|length == 0 %}
+
+<div style="background:#fff3cd;padding:15px;border-radius:10px;margin-bottom:20px;">
+<b>No topics available.</b><br>
+Please add a Topic before adding questions.
+</div>
+
+{% endif %}
+
+<form method="POST">
+
+<label><b>Select Subject</b></label>
+
+<select name="subject_id" {% if subjects|length == 0 %}disabled{% endif %}>
+<option value="">-- Select Subject --</option>
+
+{% for s in subjects %}
+<option value="{{s.id}}">{{s.name}}</option>
+{% endfor %}
+</select>
+
+<label><b>Select Topic</b></label>
+
+<select name="topic_id" {% if topics|length == 0 %}disabled{% endif %}>
+<option value="">-- Select Topic --</option>
+
+{% for t in topics %}
+<option value="{{t.id}}">{{t.name}}</option>
+{% endfor %}
+</select>
+
+<label><b>Question</b></label>
+<textarea name="question_text" placeholder="Enter Question"></textarea>
+
+<label><b>Option 1</b></label>
+<input type="text" name="option1" placeholder="Enter Option 1">
+
+<label><b>Option 2</b></label>
+<input type="text" name="option2" placeholder="Enter Option 2">
+
+<label><b>Option 3</b></label>
+<input type="text" name="option3" placeholder="Enter Option 3">
+
+<label><b>Option 4</b></label>
+<input type="text" name="option4" placeholder="Enter Option 4">
+
+<label><b>Correct Answer</b></label>
+<input type="text" name="correct_answer" placeholder="Enter Correct Answer">
+
+<button type="submit"
+{% if subjects|length == 0 or topics|length == 0 %}
+disabled
+style="background:gray;cursor:not-allowed;"
+{% endif %}
+>
+Add Question
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

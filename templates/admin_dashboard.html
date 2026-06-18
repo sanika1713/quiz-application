@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+<h1>Admin Dashboard</h1>
+</div>
+
+<div class="card">
+
+<h2>Add Subject</h2>
+
+<form method="POST" action="/add_subject">
+
+<input type="text" name="name" placeholder="Subject Name">
+
+<button>Add Subject</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Add Topic</h2>
+
+<form method="POST" action="/add_topic">
+
+<input type="text" name="name" placeholder="Topic Name">
+
+<select name="subject_id">
+
+{% for s in subjects %}
+<option value="{{s.id}}">{{s.name}}</option>
+{% endfor %}
+
+</select>
+
+<button>Add Topic</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Created Quizzes</h2>
+
+<table>
+
+<tr>
+<th>Title</th>
+<th>Subject</th>
+<th>Topic</th>
+<th>Date</th>
+</tr>
+
+{% for q in quizzes %}
+<tr>
+<td>{{q.title}}</td>
+<td>{{q.subject}}</td>
+<td>{{q.topic}}</td>
+<td>{{q.scheduled_date}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

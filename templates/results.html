@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>Results</h1>
+
+<div class="stats">
+
+<div class="stat-box">
+<h2>{{ total_attempted }}</h2>
+<p>Total Quizzes</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ avg }}%</h2>
+<p>Average Score</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ best }}%</h2>
+<p>Best Score</p>
+</div>
+
+</div>
+
+<table>
+
+<tr>
+<th>Quiz</th>
+<th>Percentage</th>
+<th>Status</th>
+</tr>
+
+{% for r in results %}
+<tr>
+<td>{{ Quiz.query.get(r.quiz_id).title }}</td>
+<td>{{ r.percentage }}%</td>
+<td>{{ r.status }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#1e3cdb,#6a11cb);
+    height:100vh;
+    overflow:hidden;
+}
+
+.login-container{
+    display:flex;
+    height:100vh;
+}
+
+.left-section{
+    width:50%;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px;
+}
+
+.left-section h1{
+    font-size:64px;
+    margin-bottom:10px;
+}
+
+.left-section p{
+    font-size:22px;
+    opacity:0.9;
+    line-height:1.6;
+}
+
+.feature-box{
+    margin-top:40px;
+}
+
+.feature{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.right-section{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-card{
+    background:white;
+    width:420px;
+    padding:45px;
+    border-radius:24px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+.login-card h2{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:36px;
+}
+
+.login-card p{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    font-weight:600;
+    display:block;
+    margin-bottom:8px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-size:15px;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    background:linear-gradient(135deg,#2453ff,#6a11cb);
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+}
+
+.footer-text{
+    text-align:center;
+    margin-top:25px;
+    color:#777;
+    font-size:14px;
+}
+
+@media(max-width:900px){
+
+.login-container{
+    flex-direction:column;
+}
+
+.left-section{
+    width:100%;
+    padding:40px;
+    text-align:center;
+}
+
+.right-section{
+    width:100%;
+    padding-bottom:40px;
+}
+
+.login-card{
+    width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+<div class="left-section">
+
+<h1>🎓 Quiz App</h1>
+
+<p>
+Modern Quiz Management System for Students and Trainers.
+Practice, Learn and Track Performance Easily.
+</p>
+
+
+</div>
+
+<div class="right-section">
+
+<div class="login-card">
+
+<h2>Welcome Back 👋</h2>
+
+<p>Login to continue</p>
+
+<form method="POST">
+
+<div class="input-group">
+<label>Username</label>
+<input type="text" name="username" placeholder="Enter Username" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password" required>
+</div>
+
+<button type="submit" class="login-btn">
+Login
+</button>
+
+</form>
+
+<div class="footer-text">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

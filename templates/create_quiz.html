@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>Create Quiz</h1>
+
+<form method="POST">
+
+<input type="text" name="title" placeholder="Quiz Title">
+
+<input type="text" name="subject" placeholder="Subject">
+
+<input type="text" name="topic" placeholder="Topic">
+
+<input type="number" name="duration" placeholder="Duration">
+
+<input type="date" name="scheduled_date">
+
+{% for q in questions %}
+<input type="checkbox" name="questions" value="{{q.id}}">
+{{q.question_text}} <br><br>
+{% endfor %}
+
+<button>Create Quiz</button>
+
+</form>
+
+</div>
+
+{% endblock %}

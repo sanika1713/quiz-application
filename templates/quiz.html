@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>{{quiz.title}}</h1>
+
+<form method="POST">
+
+{% for q in quiz.questions %}
+
+<h3>{{loop.index}}. {{q.question_text}}</h3>
+
+<input type="radio" name="{{q.id}}" value="{{q.option1}}"> {{q.option1}} <br><br>
+<input type="radio" name="{{q.id}}" value="{{q.option2}}"> {{q.option2}} <br><br>
+<input type="radio" name="{{q.id}}" value="{{q.option3}}"> {{q.option3}} <br><br>
+<input type="radio" name="{{q.id}}" value="{{q.option4}}"> {{q.option4}} <br><br>
+
+<hr>
+
+{% endfor %}
+
+<button type="submit">Final Submit</button>
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if current_user.is_authenticated %}
+
+<div class="layout">
+
+<div class="sidebar">
+
+<div class="logo">
+🎓 Quiz App
+<small>Learn. Practice. Achieve.</small>
+</div>
+
+<div class="menu-title">MAIN</div>
+
+{% if current_user.role == 'student' %}
+<a href="/student">🏠 Dashboard</a>
+<a href="/results">📊 Overall Results</a>
+{% endif %}
+
+{% if current_user.role == 'admin' %}
+<a href="/admin">📋 Dashboard</a>
+<a href="/add_question">❓ Add Question</a>
+<a href="/create_quiz">📝 Create Quiz</a>
+{% endif %}
+
+<div class="menu-title">ACCOUNT</div>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<!-- <h1>Student Dashboard</h1> -->
+
+<div>
+👤 {{ current_user.username }}
+</div>
+</div>
+
+{% block content %}{% endblock %}
+
+</div>
+
+</div>
+
+{% else %}
+
+{% block authcontent %}{% endblock %}
+
+{% endif %}
+
+</body>
+</html>
